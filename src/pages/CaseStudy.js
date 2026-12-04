@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { FiArrowLeft, FiArrowRight, FiExternalLink, FiGithub, FiX } from "react-icons/fi";
 import IndicatorChart from "../components/charts/IndicatorChart";
 import PasswordDemo from "../components/PasswordDemo";
+import ProjectVisual from "../components/charts/ProjectVisual";
 import { Tech } from "../components/ProjectCard";
 import useReveal from "../hooks/useReveal";
 import { profile, projects } from "../data/profile";
@@ -63,7 +64,10 @@ function CaseStudy({ slug }) {
           <a href="#work" className="cs-back">
             <FiArrowLeft aria-hidden="true" /> All work
           </a>
-          <p className="eyebrow">Case study · {p.tagline}</p>
+          <p className="eyebrow">
+            {p.status && <span className="status-pill">{p.status}</span>}
+            Case study · {p.tagline}
+          </p>
           <h1 className="cs-title">{p.title}</h1>
           <p className="cs-question">“{cs.question}”</p>
           <dl className="cs-meta">
@@ -88,8 +92,15 @@ function CaseStudy({ slug }) {
           </div>
         </div>
         <div className="container">
-          <figure className="cs-cover">
-            <img src={p.image} alt={p.imageAlt} width="1120" height="700" />
+          <figure className={`cs-cover${p.visual ? " cs-cover--visual" : ""}`}>
+            {p.visual ? (
+              <>
+                <ProjectVisual kind={p.visual} />
+                <figcaption className="sr-only">{p.imageAlt}</figcaption>
+              </>
+            ) : (
+              <img src={p.image} alt={p.imageAlt} width="1120" height="700" />
+            )}
           </figure>
         </div>
       </header>
@@ -163,6 +174,7 @@ function CaseStudy({ slug }) {
           {cs.scopeNote && <p className="cs-note">{cs.scopeNote}</p>}
         </Block>
 
+        {cs.gallery.length > 0 && (
         <Block title="Gallery" className="cs-block--wide">
           <ul className="cs-gallery">
             {cs.gallery.map((g) => (
@@ -174,6 +186,7 @@ function CaseStudy({ slug }) {
             ))}
           </ul>
         </Block>
+        )}
 
         <a className="cs-next card" href={`#/projects/${next.slug}`}>
           <span className="eyebrow eyebrow--small">Next case study</span>

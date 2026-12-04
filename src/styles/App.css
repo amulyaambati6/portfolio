@@ -1751,6 +1751,139 @@ main:focus {
   color: var(--burgundy);
 }
 
+
+/* Project stack + schematic visuals */
+.projects-stack {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2rem);
+}
+.projects-stack .featured {
+  margin-bottom: 0;
+}
+.status-pill {
+  display: inline-block;
+  margin-right: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: #fff;
+  letter-spacing: 0.06em;
+  vertical-align: 1px;
+}
+.featured__media--visual,
+.pcard__media--visual {
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  text-decoration: none;
+}
+.pcard__media--visual {
+  display: flex;
+}
+.pv {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  box-shadow: 0 14px 30px -18px rgba(74, 38, 52, 0.45);
+}
+.pv svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pv-box rect {
+  fill: var(--surface);
+  stroke: var(--blush-strong);
+  stroke-width: 1.5;
+}
+.pv-box--dark rect {
+  fill: var(--burgundy);
+  stroke: var(--burgundy);
+}
+.pv-label {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.pv-box--dark .pv-label {
+  fill: #fff;
+}
+.pv-sub {
+  font-family: var(--font-body);
+  font-size: 12px;
+  fill: var(--muted);
+}
+.pv-box--dark .pv-sub {
+  fill: #f1dde2;
+}
+.pv-note {
+  font-size: 11px;
+  font-style: italic;
+  fill: var(--mauve);
+}
+.pv-arrow {
+  fill: none;
+  stroke: var(--mauve);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+  opacity: 0;
+  animation: fade 0.6s ease forwards;
+}
+.pv-headfill {
+  fill: var(--mauve);
+}
+.pv-rank {
+  opacity: 0;
+  animation: fade 0.6s ease forwards;
+}
+.pv-rank rect {
+  fill: var(--blush-strong);
+}
+.pv-rank g:first-child rect {
+  fill: var(--burgundy);
+}
+.pv-image rect {
+  fill: var(--mauve-soft);
+}
+.pv-image circle {
+  fill: #fff;
+}
+.pv-image path {
+  fill: var(--mauve);
+  opacity: 0.55;
+}
+.pv-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow 0.7s var(--ease) both;
+}
+.pv-bar--model {
+  fill: var(--burgundy);
+}
+.pv-bar--human {
+  fill: var(--mauve);
+}
+.pv-axis {
+  stroke: var(--line);
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.cs-cover--visual {
+  padding-bottom: clamp(1rem, 3vw, 2.5rem);
+  border-radius: var(--radius);
+}
+.cs-cover--visual .pv {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
 /* ==========================================================================
    Responsive
    ========================================================================== */

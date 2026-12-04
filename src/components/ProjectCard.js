@@ -1,4 +1,5 @@
 import { FiArrowUpRight, FiExternalLink, FiGithub } from "react-icons/fi";
+import ProjectVisual from "./charts/ProjectVisual";
 import useReveal from "../hooks/useReveal";
 
 export function Links({ p }) {
@@ -36,6 +37,27 @@ export function Tech({ items }) {
   );
 }
 
+export function Media({ p, className }) {
+  return (
+    <a href={`#/projects/${p.slug}`} className={className} tabIndex={-1} aria-hidden="true">
+      {p.visual ? (
+        <ProjectVisual kind={p.visual} />
+      ) : (
+        <img src={p.image} alt="" loading="lazy" width="1120" height="700" />
+      )}
+    </a>
+  );
+}
+
+export function Kicker({ p }) {
+  return (
+    <p className="eyebrow eyebrow--small">
+      {p.status && <span className="status-pill">{p.status}</span>}
+      {p.tagline}
+    </p>
+  );
+}
+
 function ProjectCard({ p, index }) {
   const [ref, visible] = useReveal();
   return (
@@ -44,11 +66,9 @@ function ProjectCard({ p, index }) {
       className={`pcard card reveal${visible ? " is-visible" : ""}`}
       style={{ transitionDelay: `${index * 0.1}s` }}
     >
-      <a href={`#/projects/${p.slug}`} className="pcard__media" tabIndex={-1} aria-hidden="true">
-        <img src={p.image} alt="" loading="lazy" width="1120" height="700" />
-      </a>
+      <Media p={p} className={`pcard__media${p.visual ? " pcard__media--visual" : ""}`} />
       <div className="pcard__body">
-        <p className="eyebrow eyebrow--small">{p.tagline}</p>
+        <Kicker p={p} />
         <h3 className="project__title">
           <a href={`#/projects/${p.slug}`}>{p.title}</a>
         </h3>

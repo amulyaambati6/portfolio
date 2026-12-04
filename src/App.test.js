@@ -32,7 +32,7 @@ test("every navigation link points to a section that exists", () => {
   expect(container.querySelector("#resume")).not.toBeNull();
 });
 
-test("each project links to a case study and its repository", () => {
+test("each project links to a case study, and to its repository when public", () => {
   render(<App />);
   const section = document.getElementById("work");
   projects.forEach((p) => {
@@ -40,10 +40,22 @@ test("each project links to a case study and its repository", () => {
       "href",
       `#/projects/${p.slug}`
     );
-    expect(
-      within(section).getByRole("link", { name: new RegExp(`code for ${p.title}`, "i") })
-    ).toHaveAttribute("href", p.repo);
+    const code = within(section).queryByRole("link", { name: new RegExp(`code for ${p.title}`, "i") });
+    if (p.repo) expect(code).toHaveAttribute("href", p.repo);
+    else expect(code).toBeNull();
   });
+});
+
+test("projects appear in the agreed order, with ENSOSP marked in progress", () => {
+  expect(projects.map((p) => p.slug)).toEqual([
+    "ensosp-screening",
+    "annotator-disagreement",
+    "peer-tutoring",
+    "covid-dashboard",
+    "password-checker",
+  ]);
+  render(<App />);
+  expect(within(document.getElementById("work")).getAllByText("In progress").length).toBeGreaterThan(0);
 });
 
 test("case study pages render for every project, with a way back", () => {
@@ -52,7 +64,7 @@ test("case study pages render for every project, with a way back", () => {
     goTo(`#/projects/${p.slug}`);
     expect(screen.getByRole("heading", { level: 1, name: p.title })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /all work/i })).toHaveAttribute("href", "#work");
-    expect(screen.getByAltText(p.imageAlt)).toBeInTheDocument();
+    if (!p.visual) expect(screen.getByAltText(p.imageAlt)).toBeInTheDocument();
   });
   goTo("#/projects/does-not-exist");
   expect(screen.getByText(/doesn't exist/i)).toBeInTheDocument();

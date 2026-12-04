@@ -34,7 +34,8 @@ function Hero() {
 
           <div className="hero__meta">
             <span className="hero__location">
-              <FiMapPin aria-hidden="true" /> {profile.location}
+              <FiMapPin aria-hidden="true" /> Based in {profile.location}
+              {profile.relocation && <> · {profile.relocation}</>}
             </span>
             <ul className="hero__social" aria-label="Profiles">
               <li>

@@ -26,10 +26,11 @@ export const profile = {
     "Digital Technology",
   ],
   location: "Nice, France",
+  relocation: "open to relocating anywhere in France",
   availability: "Available for a 6-month internship · March–August 2027",
   headline: "I turn messy data into clear, interactive tools people can explore.",
   intro:
-    "Computer Science Engineering student at Mahindra University, on the Digital Tech Year at Centrale Méditerranée in Nice. Looking for an internship in France in data analytics, applied AI or digital technology.",
+    "Computer Science Engineering student at Mahindra University, on the Digital Tech Year at Centrale Méditerranée in Nice. I build applied AI and data tools, from local-LLM screening pipelines to interactive dashboards, and I'm looking for an internship in France.",
 
   email: "amulyaambati6@gmail.com",
   github: "https://github.com/amulyaambati6",
@@ -41,10 +42,10 @@ export const profile = {
 
 // Short, true figures shown under the hero.
 export const stats = [
-  { value: "7", label: "countries compared in my COVID-19 economics dashboard" },
-  { value: "9", label: "interactive pages in that dashboard, live on Streamlit" },
-  { value: "6", label: "months of availability, March to August 2027" },
-  { value: "4", label: "languages: English, Hindi, Telugu and French" },
+  { value: "156", label: "automated tests on my local-LLM screening and ranking pipeline (ENSOSP)" },
+  { value: "5", label: "projects across applied AI, deep learning, web and data" },
+  { value: "2", label: "internships in digital marketing, with Meta Ads campaigns" },
+  { value: "4", label: "languages: English, Hindi, Telugu and French (B1)" },
 ];
 
 export const about = {
@@ -65,7 +66,7 @@ export const about = {
     { name: "English", level: "Fluent" },
     { name: "Hindi", level: "Native" },
     { name: "Telugu", level: "Native" },
-    { name: "French", level: "Elementary (A2)" },
+    { name: "French", level: "Intermediate (B1)" },
   ],
 };
 
@@ -78,13 +79,13 @@ export const education = [
     details: [
       "Project-based year focused on digital technology, data and teamwork.",
       "Internship agreement (convention de stage) provided by the school.",
-      "Team project: COVID-19 Global Economic Impact Dashboard.",
+      "Projects: ENSOSP AI screening pipeline (in progress) and the COVID-19 Global Economic Impact Dashboard.",
     ],
   },
   {
     institution: "Mahindra University",
     place: "Hyderabad, India",
-    programme: "B.E. Computer Science Engineering · CGPA 7.49/10",
+    programme: "B.E. Computer Science Engineering",
     period: "Aug 2023 – expected 2027",
     details: [
       "Relevant coursework: Data Structures & Algorithms, Database Management Systems, Object-Oriented Programming, Optimization Techniques for AI, Deep Neural Networks, Quantum Computing & Quantum Machine Learning.",
@@ -101,9 +102,13 @@ export const education = [
 
 export const skills = [
   { group: "Programming", items: ["Python", "Java", "C / C++", "JavaScript", "SQL"] },
+  {
+    group: "AI & Retrieval",
+    items: ["Local LLMs (Ollama)", "BGE-M3 embeddings", "BM25", "ResNet-18", "VAEs"],
+  },
   { group: "Data & Analytics", items: ["Pandas", "Plotly", "Streamlit", "SciPy", "MySQL"] },
   { group: "Web Development", items: ["HTML", "CSS", "JavaScript", "React"] },
-  { group: "Tools", items: ["Git", "GitHub", "VS Code"] },
+  { group: "Tools", items: ["Git", "GitHub", "Linux", "VS Code", "Google Colab"] },
   {
     group: "Digital Marketing & Design",
     items: ["Meta Ads Manager", "Content planning", "Social media campaigns", "Canva"],
@@ -112,11 +117,161 @@ export const skills = [
 
 export const projects = [
   {
+    slug: "ensosp-screening",
+    title: "AI Screening & Ranking for Funding Applications",
+    short: "ENSOSP AI Screening",
+    status: "In progress",
+    tagline: "Applied AI · Team project with ENSOSP and an industry partner · 2026",
+    visual: "pipeline",
+    layout: "wide",
+    imageAlt:
+      "Schematic of the pipeline: applications, keyword (BM25) and semantic (BGE-M3) retrieval, a local LLM via Ollama, then a ranked shortlist for human review",
+    summary:
+      "An AI pipeline and web app that help screen and rank funding applications, combining keyword and semantic search with local LLMs. I lead integration across the project.",
+    tech: ["Local LLMs (Ollama)", "BGE-M3", "BM25", "Linux", "Web app", "Automated tests"],
+    repo: "",
+    live: "",
+    caseStudy: {
+      meta: [
+        { label: "Role", value: "Integration lead, main client contact" },
+        { label: "Status", value: "In progress · oral defence Dec 2026" },
+        { label: "Context", value: "Digital Tech Year, Centrale Méditerranée, with ENSOSP" },
+        { label: "Tests", value: "156 automated tests" },
+      ],
+      question: "Can AI help reviewers find the strongest funding applications faster?",
+      overview: [
+        "The project builds an AI screening and ranking pipeline for funding applications, with a web app on top, so reviewers can find the most relevant applications faster.",
+        "Language models run locally through Ollama rather than through an external AI API.",
+      ],
+      contribution: [
+        "Lead on integration, bringing the pipeline, web app and deployment together.",
+        "Co-developed the AI screening and ranking pipeline.",
+        "Built the web app and handled deployment.",
+        "Main point of contact with the client.",
+      ],
+      process: [
+        { step: "Keyword search", text: "BM25 matches applications on exact terms." },
+        { step: "Semantic search", text: "BGE-M3 embeddings match applications by meaning." },
+        { step: "Local LLM", text: "Models run through Ollama to support screening and ranking." },
+        { step: "Web app", text: "Reviewers work with the results in a web app." },
+        { step: "Tested", text: "The codebase has 156 automated tests." },
+      ],
+      features: [
+        "Hybrid retrieval: keyword (BM25) plus semantic (BGE-M3)",
+        "Local LLMs via Ollama, no external AI API",
+        "Web app for reviewers, with deployment",
+        "156 automated tests",
+      ],
+      scopeNote:
+        "This is a client project in progress, so it is described at a high level only: no client data, screenshots or code are shown.",
+      gallery: [],
+    },
+  },
+  {
+    slug: "annotator-disagreement",
+    title: "Predicting Human Annotator Disagreement",
+    short: "Annotator Disagreement (DNN)",
+    tagline: "Deep learning · Deep Neural Networks course (CS3223) · 2026",
+    visual: "disagreement",
+    imageAlt:
+      "Schematic: an image goes through a ResNet-18 that outputs a distribution over classes, compared with the distribution of human labels",
+    summary:
+      "Instead of predicting one 'correct' label, the model predicts how human annotators split their votes on CIFAR-10H images, using ResNet-18, custom loss functions and VAE components.",
+    tech: ["Python", "ResNet-18", "VAE", "CIFAR-10H", "Google Colab", "LaTeX"],
+    repo: "",
+    live: "",
+    caseStudy: {
+      meta: [
+        { label: "Course", value: "Deep Neural Networks (CS3223)" },
+        { label: "Dataset", value: "CIFAR-10H soft labels" },
+        { label: "When", value: "2026" },
+        { label: "Output", value: "Report and presentation" },
+      ],
+      question: "Can a network learn where humans disagree, not just what the majority says?",
+      overview: [
+        "CIFAR-10H gives, for each test image, the distribution of labels chosen by many human annotators. The project trains models to predict that whole distribution, so ambiguous images get uncertain predictions.",
+        "The project compared ResNet-18 models trained with different loss functions, added VAE components with beta-annealing, and analysed the cases where the model failed.",
+      ],
+      contribution: [
+        "Presented the loss-function sections: a custom entropy-aware loss, Earth Mover's Distance and KL divergence.",
+        "Wrote the final LaTeX report from the completed notebooks.",
+      ],
+      process: [
+        { step: "Soft labels", text: "Use the human vote distributions from CIFAR-10H as targets." },
+        { step: "Backbone", text: "Train ResNet-18 models to output a distribution over the 10 classes." },
+        { step: "Losses", text: "Compare an entropy-aware loss, EMD and KL divergence." },
+        { step: "VAE", text: "Add VAE components with beta-annealing." },
+        { step: "Analyse", text: "Study failure cases where predictions and humans disagree." },
+      ],
+      features: [
+        "Predicts label distributions, not single labels",
+        "Several loss functions compared on the same task",
+        "VAE components with beta-annealing",
+        "Failure-case analysis and a written report",
+      ],
+      gallery: [],
+    },
+  },
+  {
+    slug: "peer-tutoring",
+    title: "Peer-to-Peer Tutoring Platform",
+    short: "Peer Tutoring Platform",
+    tagline: "Team project · Frontend · Jan – June 2026",
+    image: peerDashboard,
+    imageAlt:
+      "Dashboard of the tutoring platform showing upcoming sessions, mentor picks and a points card",
+    summary:
+      "A web platform that connects students with peer mentors for tutoring sessions and doubt solving. I built and styled the frontend and connected it to the backend.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    repo: "https://github.com/amulyaambati6/Peer2Peer-Platform",
+    live: "",
+    caseStudy: {
+      meta: [
+        { label: "Role", value: "Frontend development" },
+        { label: "Team", value: "Student team, split into frontend and backend" },
+        { label: "When", value: "Jan – June 2026" },
+        { label: "Stack", value: "HTML, CSS, JavaScript" },
+      ],
+      question: "How can students find the right peer mentor and get unstuck faster?",
+      overview: [
+        "The platform idea connects students with peer mentors for one-to-one or group sessions, plus a shared board for posting and answering doubts.",
+        "I developed the multi-page frontend covering the main student journeys and connected it to the team's backend, which includes an Express and MongoDB booking service.",
+      ],
+      contribution: [
+        "Developed and styled the frontend pages and components.",
+        "Connected the frontend to the backend.",
+      ],
+      process: [
+        { step: "Sign in", text: "Login screen with a choice between the student and mentor role." },
+        { step: "Dashboard", text: "Upcoming sessions, mentor picks, points and tabs for sessions, doubts and learning path." },
+        { step: "Find", text: "Mentor search with subject, rating and sort filters." },
+        { step: "Book", text: "Session booking form: date, time, duration, type, subject and mentor." },
+        { step: "Ask", text: "Doubt board to browse, search and answer questions." },
+      ],
+      features: [
+        "Dark mode with a saved preference",
+        "Toast notifications and a messaging widget UI",
+        "Avatar menu, tabs and keyboard shortcuts",
+        "Consistent component styling across six pages",
+      ],
+      scopeNote:
+        "The project's planning document describes a larger roadmap (payments, recommendations, mobile) that this case study does not claim. The public repository shows the frontend and the booking endpoint.",
+      gallery: [
+        { src: peerLogin, alt: "Login page with student and mentor role selection" },
+        { src: peerMentors, alt: "Find Mentors page with filters and mentor cards" },
+        { src: peerBooking, alt: "Book a Session form" },
+        { src: peerDoubts, alt: "Doubt Board with questions and answer buttons" },
+      ],
+    },
+  },
+  {
     slug: "covid-dashboard",
     title: "COVID-19 Global Economic Impact Dashboard",
     short: "COVID-19 Economic Impact",
     tagline: "Data storytelling · Team of 4 · Centrale Méditerranée",
     image: covidGrowth,
+    layout: "wide",
+    chart: true,
     imageAlt:
       "Economic Growth page of the COVID-19 dashboard, with GDP growth KPI cards and a line chart per country",
     summary:
@@ -172,62 +327,12 @@ export const projects = [
     },
   },
   {
-    slug: "peer-tutoring",
-    title: "Peer-to-Peer Tutoring Platform",
-    short: "Peer Tutoring Platform",
-    tagline: "Web platform prototype · Team project · Frontend",
-    image: peerDashboard,
-    imageAlt:
-      "Dashboard of the tutoring platform showing upcoming sessions, mentor picks and a points card",
-    summary:
-      "A web platform concept that connects students with peer mentors for tutoring sessions and doubt solving. I worked on the multi-page frontend prototype.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    repo: "https://github.com/amulyaambati6/Peer2Peer-Platform",
-    live: "",
-    caseStudy: {
-      meta: [
-        { label: "Role", value: "Frontend development" },
-        { label: "Team", value: "Student team, split into frontend and backend" },
-        { label: "When", value: "Jan – June 2026" },
-        { label: "Stack", value: "HTML, CSS, JavaScript" },
-      ],
-      question: "How can students find the right peer mentor and get unstuck faster?",
-      overview: [
-        "The platform idea connects students with peer mentors for one-to-one or group sessions, plus a shared board for posting and answering doubts.",
-        "The frontend is a multi-page prototype that walks through the main student journeys with sample data. A teammate added an Express and MongoDB endpoint for booking sessions.",
-      ],
-      contribution: [
-        "Frontend development of the prototype's pages and interactions.",
-      ],
-      process: [
-        { step: "Sign in", text: "Login screen with a choice between the student and mentor role." },
-        { step: "Dashboard", text: "Upcoming sessions, mentor picks, points and tabs for sessions, doubts and learning path." },
-        { step: "Find", text: "Mentor search with subject, rating and sort filters." },
-        { step: "Book", text: "Session booking form: date, time, duration, type, subject and mentor." },
-        { step: "Ask", text: "Doubt board to browse, search and answer questions." },
-      ],
-      features: [
-        "Dark mode with a saved preference",
-        "Toast notifications and a messaging widget UI",
-        "Avatar menu, tabs and keyboard shortcuts",
-        "Consistent component styling across six pages",
-      ],
-      scopeNote:
-        "The project's planning document describes a larger roadmap (payments, recommendations, mobile). This case study covers only what is implemented in the repository.",
-      gallery: [
-        { src: peerLogin, alt: "Login page with student and mentor role selection" },
-        { src: peerMentors, alt: "Find Mentors page with filters and mentor cards" },
-        { src: peerBooking, alt: "Book a Session form" },
-        { src: peerDoubts, alt: "Doubt Board with questions and answer buttons" },
-      ],
-    },
-  },
-  {
     slug: "password-checker",
     title: "Password Strength Checker",
     short: "Password Strength Checker",
     tagline: "Browser-based security tool",
     image: passwordMedium,
+    layout: "wide",
     imageAlt:
       "Password Strength Checker with a strength bar, requirement checklist and estimated crack time",
     summary:
