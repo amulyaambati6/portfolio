@@ -8,7 +8,9 @@ Live site: <https://amulyaambati6.github.io/portfolio/>
 
 ## What's on the site
 
-A responsive home page plus a case-study page for each project:
+The site opens as **AmulyaOS**, a pastel pixel-art desktop: a short boot screen, desktop icons that open draggable windows (projects, about me, experience, education, skills, CV, contact, an interactive data chart and a password-checker demo), a taskbar with a start menu and clock, floating widgets and a sparkle cursor trail. On phones, windows open full screen. Visitors who prefer a normal page can switch to the **classic view** (`?view=classic`) from the welcome window or the start menu. Deep links like `#/projects/covid-dashboard` open that project's window directly.
+
+The classic view is a responsive home page plus a case-study page for each project:
 
 - **Hero** with an animated chart drawn from real World Bank data (from the COVID-19 dashboard project), positioning and internship availability
 - **At a glance** figures band
@@ -30,7 +32,7 @@ Case studies cover the question, role, process, results, a gallery and, for the 
 - Plain CSS with design tokens (no UI framework)
 - Hand-built SVG charts (no chart library)
 - `react-icons` for icons
-- Self-hosted fonts via Fontsource: Cormorant Garamond (headings) and Inter (text)
+- Self-hosted fonts via Fontsource: Pixelify Sans (desktop UI), Cormorant Garamond (classic headings) and Inter (text)
 - Jest + React Testing Library
 - Deployed to GitHub Pages with `gh-pages`
 
@@ -44,7 +46,8 @@ public/
 src/
   data/profile.js       ALL text content: profile, stats, education, skills, projects + case studies, experience
   data/covidData.js     real indicator data exported from the COVID-19 dashboard repo
-  pages/                Home and CaseStudy pages
+  os/                   AmulyaOS desktop: Desktop, Window, widgets, pixel icons, app windows, os.css
+  pages/                Home and CaseStudy pages (classic view; case studies are reused inside OS windows)
   components/           one component per section, plus charts/ and the password demo
   lib/                  chart helpers and the ported password-scoring logic
   hooks/                scroll reveal and the small hash router

@@ -369,6 +369,10 @@ main:focus {
   color: var(--burgundy);
   background: var(--blush);
 }
+.nav__links a.nav__os {
+  color: var(--mauve);
+  font-weight: 600;
+}
 .nav__links a.nav__cta {
   margin-left: 0.5rem;
   background: var(--ink);
@@ -1869,6 +1873,33 @@ main:focus {
 }
 .pv-axis {
   stroke: var(--line);
+}
+.pv-sub--dark {
+  fill: var(--text);
+  font-size: 13px;
+}
+.pv-track {
+  fill: var(--mauve-soft);
+}
+.pv-hbar {
+  fill: var(--mauve);
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: grow-x 0.9s var(--ease) both;
+}
+.pv-hbar--best {
+  fill: var(--burgundy);
+}
+.pv-val {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  fill: #fff;
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
 }
 @keyframes grow {
   from {

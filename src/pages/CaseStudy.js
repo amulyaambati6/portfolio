@@ -33,15 +33,16 @@ function Lightbox({ image, onClose }) {
   );
 }
 
-function CaseStudy({ slug }) {
+function CaseStudy({ slug, embedded = false, onOpenProject }) {
   const index = projects.findIndex((p) => p.slug === slug);
   const p = projects[index];
   const [zoom, setZoom] = useState(null);
 
   useEffect(() => {
+    if (embedded) return;
     window.scrollTo(0, 0);
     document.title = p ? `${p.title} · ${profile.name}` : `Not found · ${profile.name}`;
-  }, [p]);
+  }, [p, embedded]);
 
   if (!p) {
     return (
@@ -58,17 +59,23 @@ function CaseStudy({ slug }) {
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <article className="cs">
+    <article className={`cs${embedded ? " cs--embedded" : ""}`}>
       <header className="cs-hero">
         <div className="container">
-          <a href="#work" className="cs-back">
-            <FiArrowLeft aria-hidden="true" /> All work
-          </a>
+          {!embedded && (
+            <a href="#work" className="cs-back">
+              <FiArrowLeft aria-hidden="true" /> All work
+            </a>
+          )}
           <p className="eyebrow">
             {p.status && <span className="status-pill">{p.status}</span>}
             Case study · {p.tagline}
           </p>
-          <h1 className="cs-title">{p.title}</h1>
+          {embedded ? (
+            <h2 className="cs-title">{p.title}</h2>
+          ) : (
+            <h1 className="cs-title">{p.title}</h1>
+          )}
           <p className="cs-question">“{cs.question}”</p>
           <dl className="cs-meta">
             {cs.meta.map((m) => (
@@ -188,12 +195,21 @@ function CaseStudy({ slug }) {
         </Block>
         )}
 
-        <a className="cs-next card" href={`#/projects/${next.slug}`}>
-          <span className="eyebrow eyebrow--small">Next case study</span>
-          <span className="cs-next__title">
-            {next.title} <FiArrowRight aria-hidden="true" />
-          </span>
-        </a>
+        {embedded ? (
+          <button type="button" className="cs-next card" onClick={() => onOpenProject?.(next.slug)}>
+            <span className="eyebrow eyebrow--small">Next case study</span>
+            <span className="cs-next__title">
+              {next.title} <FiArrowRight aria-hidden="true" />
+            </span>
+          </button>
+        ) : (
+          <a className="cs-next card" href={`#/projects/${next.slug}`}>
+            <span className="eyebrow eyebrow--small">Next case study</span>
+            <span className="cs-next__title">
+              {next.title} <FiArrowRight aria-hidden="true" />
+            </span>
+          </a>
+        )}
       </div>
 
       {zoom && <Lightbox image={zoom} onClose={() => setZoom(null)} />}

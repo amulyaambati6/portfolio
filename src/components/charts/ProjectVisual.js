@@ -33,12 +33,12 @@ function Defs() {
 
 function Pipeline() {
   return (
-    <svg viewBox="0 0 560 340" role="img" aria-label="Schematic: applications go through BM25 keyword search and BGE-M3 semantic search, then a local LLM via Ollama, producing a ranked shortlist in a web app for reviewers.">
+    <svg viewBox="0 0 560 340" role="img" aria-label="Schematic: EU funding calls go through BM25 keyword search and BGE-M3 semantic matching, then eligibility checks with a local LLM (Gemma via Ollama), producing a ranked shortlist in a web app.">
       <Defs />
-      <Box x={20} y={140} w={110} h={60} label="Applications" />
+      <Box x={20} y={140} w={110} h={60} label="EU calls" sub="every 24 h" />
       <Box x={180} y={70} w={150} h={60} label="BM25" sub="keyword search" />
       <Box x={180} y={210} w={150} h={60} label="BGE-M3" sub="semantic search" />
-      <Box x={380} y={140} w={160} h={60} label="Local LLM" sub="via Ollama" tone="dark" />
+      <Box x={380} y={140} w={160} h={60} label="Gemma (local)" sub="eligibility checks" tone="dark" />
       <Arrow d="M130,160 C155,160 155,100 178,100" delay={0.2} />
       <Arrow d="M130,180 C155,180 155,240 178,240" delay={0.35} />
       <Arrow d="M330,100 C355,100 355,160 378,160" delay={0.5} />
@@ -53,7 +53,7 @@ function Pipeline() {
           </g>
         ))}
         <text x={460} y={316} textAnchor="middle" className="pv-sub">
-          ranked shortlist · web app
+          ranked calls · FR/EN web app
         </text>
       </g>
       <Arrow d="M460,200 L460,228" delay={0.85} />
@@ -111,10 +111,60 @@ function Disagreement() {
   );
 }
 
+
+// Real test-set results from the project report (cosine similarity with
+// the human label distribution; higher is closer to how people voted).
+const DNN_RESULTS = [
+  { label: "KL divergence", v: 0.8693 },
+  { label: "Jensen-Shannon", v: 0.8617 },
+  { label: "Entropy-aware (ours)", v: 0.8757 },
+  { label: "Earth Mover's", v: 0.6784 },
+  { label: "+ hard-label pretrain", v: 0.9424, best: true },
+];
+
+function DnnResults() {
+  const x0 = 190;
+  const w = 330;
+  return (
+    <svg viewBox="0 0 560 340" role="img" aria-label="Bar chart of test-set cosine similarity with human label distributions: KL 0.869, Jensen-Shannon 0.862, entropy-aware 0.876, Earth Mover's 0.678, entropy-aware with hard-label pretraining 0.942.">
+      <text x={20} y={34} className="pv-label">
+        How close predictions get to human votes
+      </text>
+      <text x={20} y={54} className="pv-sub">
+        cosine similarity on 2,000 test images (1.0 = identical)
+      </text>
+      {DNN_RESULTS.map((r, i) => {
+        const y = 84 + i * 46;
+        const bw = (r.v / 1) * w;
+        return (
+          <g key={r.label}>
+            <text x={x0 - 12} y={y + 19} textAnchor="end" className={r.best ? "pv-label" : "pv-sub pv-sub--dark"}>
+              {r.label}
+            </text>
+            <rect x={x0} y={y} width={w} height={28} rx="6" className="pv-track" />
+            <rect
+              x={x0}
+              y={y}
+              width={bw}
+              height={28}
+              rx="6"
+              className={`pv-hbar${r.best ? " pv-hbar--best" : ""}`}
+              style={{ animationDelay: `${0.2 + i * 0.12}s` }}
+            />
+            <text x={x0 + bw - 8} y={y + 19} textAnchor="end" className={`pv-val${r.best ? " pv-val--best" : ""}`}>
+              {r.v.toFixed(2)}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 function ProjectVisual({ kind }) {
   return (
     <div className="pv" aria-hidden={false}>
-      {kind === "pipeline" ? <Pipeline /> : <Disagreement />}
+      {kind === "pipeline" ? <Pipeline /> : kind === "dnn" ? <DnnResults /> : <Disagreement />}
     </div>
   );
 }

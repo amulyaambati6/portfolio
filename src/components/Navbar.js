@@ -67,6 +67,11 @@ function Navbar({ onHome }) {
             </li>
           ))}
           <li>
+            <a href="./" className="nav__os" onClick={close}>
+              ✦ Desktop view
+            </a>
+          </li>
+          <li>
             <a href="#resume" className="nav__cta" onClick={close}>
               Resume
             </a>

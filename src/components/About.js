@@ -1,5 +1,5 @@
 import Section from "./Section";
-import photo from "../assets/profile1.jpg";
+import photo from "../assets/amulya-lyon.jpg";
 import { about, profile } from "../data/profile";
 
 function About() {
@@ -8,7 +8,7 @@ function About() {
       <div className="about">
         <div className="about__photo">
           <div className="about__frame">
-            <img src={photo} alt={`Portrait of ${profile.name}`} width="689" height="886" loading="lazy" />
+            <img src={photo} alt={`Portrait of ${profile.name}`} width="600" height="800" loading="lazy" />
           </div>
         </div>
         <div className="about__text">

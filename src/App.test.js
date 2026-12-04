@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import App from "./App";
 import { navLinks, profile, projects } from "./data/profile";
 import covidData from "./data/covidData";
@@ -9,7 +9,7 @@ beforeEach(() => {
   global.fetch = jest.fn(() => Promise.resolve({ ok: false, headers: { get: () => "" } }));
   window.scrollTo = jest.fn();
   Element.prototype.scrollIntoView = jest.fn();
-  window.location.hash = "";
+  window.history.replaceState(null, "", "/?view=classic");
 });
 
 const goTo = (hash) =>
@@ -111,4 +111,48 @@ test("does not expose a phone number or university email", () => {
   const text = container.textContent;
   expect(text).not.toMatch(/mahindrauniversity\.edu/i);
   expect(text).not.toMatch(/\b\d{10}\b/);
+});
+
+describe("AmulyaOS desktop", () => {
+  beforeEach(() => window.history.replaceState(null, "", "/"));
+
+  test("opens with the welcome window and all desktop icons", () => {
+    render(<App />);
+    expect(screen.getByRole("dialog", { name: "welcome.txt" })).toBeInTheDocument();
+    const desk = screen.getByRole("navigation", { name: "Desktop" });
+    ["Projects", "about_me.png", "Experience", "Education", "skills.exe", "CV.pdf", "contact.mail"].forEach((t) =>
+      expect(within(desk).getByRole("button", { name: t })).toBeInTheDocument()
+    );
+  });
+
+  test("icons open windows, project windows open case studies, Escape closes", async () => {
+    render(<App />);
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Desktop" })).getByRole("button", { name: "Projects" }));
+    const projWin = screen.getByRole("dialog", { name: "Projects" });
+    fireEvent.click(within(projWin).getByText(projects[0].title));
+    expect(screen.getByRole("dialog", { name: `${projects[0].short}.case` })).toBeInTheDocument();
+    expect(window.location.hash).toBe(`#/projects/${projects[0].slug}`);
+    act(() => {
+      fireEvent.keyDown(window, { key: "Escape" });
+    });
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: `${projects[0].short}.case` })).toBeNull()
+    );
+  });
+
+  test("deep links open the matching project window", () => {
+    window.history.replaceState(null, "", "/#/projects/password-checker");
+    render(<App />);
+    expect(screen.getByRole("dialog", { name: "Password Strength Checker.case" })).toBeInTheDocument();
+  });
+
+  test("offers a classic one-page view", () => {
+    render(<App />);
+    expect(screen.getByRole("link", { name: /classic view/i })).toHaveAttribute("href", "?view=classic");
+  });
+
+  test("never shows a phone number or university email", () => {
+    const { container } = render(<App />);
+    expect(container.textContent).not.toMatch(/mahindrauniversity\.edu|\+33|\b\d{10}\b/i);
+  });
 });
